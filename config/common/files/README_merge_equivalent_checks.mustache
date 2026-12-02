@@ -1,0 +1,9 @@
+###### Merge equivalent checks
+
+Set `{{mergeEquivalentChecksOptionName}}` to `{{trueLiteral}}` to send checks that will get the same answer only once. The SDK copies each answer back, so you still get one result for every check you passed in. It merges exact repeats, and checks on a relation that is just an alias of another one (like `define can_view: viewer`, following chains), when the user, object, context and contextual tuples match.
+
+{{>README_merge_equivalent_checks_example}}
+
+`response.{{mergeEquivalentChecksResponseField}}` is the number of checks the SDK actually sent to the server. Compare it with the number of checks you passed in to see how many were merged. It's `{{nullLiteral}}` when the option is off.
+
+The option is off by default.{{#mergeEquivalentChecksDocumentation}} For how it reads the model, when it falls back or fails, and its metrics, see [Merge equivalent checks](https://{{gitHost}}/{{gitUserId}}/{{gitRepoId}}/blob/main/{{mergeEquivalentChecksDocumentation}}).{{/mergeEquivalentChecksDocumentation}}

@@ -13,6 +13,12 @@
   "openTelemetryDocumentation": "docs/opentelemetry.md",
   "supportsStreamedListObjects": "streamed_list_objects",
   "supportsCallingOtherEndpoints": true,
+  "supportsMergeEquivalentChecks": true,
+  "mergeEquivalentChecksOptionName": "merge_equivalent_checks",
+  "mergeEquivalentChecksResponseField": "checks_sent",
+  "mergeEquivalentChecksDocumentation": "docs/merge-equivalent-checks.md",
+  "trueLiteral": "True",
+  "nullLiteral": "None",
   "files": {
     "src/constants.mustache": {
       "destinationFilename": "openfga_sdk/constants.py",

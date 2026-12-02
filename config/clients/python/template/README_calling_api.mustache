@@ -638,23 +638,10 @@ response = await fga_client.batch_check(ClientBatchCheckRequest(checks=checks), 
 # ]
 ```
 
-###### Merge equivalent checks
+{{#supportsMergeEquivalentChecks}}
+{{>README_merge_equivalent_checks}}
 
-Set `merge_equivalent_checks` to `True` to send checks that will get the same answer only once. The SDK copies each answer back, so you still get one result for every check you passed in. It merges exact repeats, and checks on a relation that is just an alias of another one (like `define can_view: viewer`, following chains), when the user, object, context and contextual tuples match.
-
-```python
-options = {
-    # Required, either here or in the configuration
-    "authorization_model_id": "01GXSA8YR785C4FYS3C0RTG7B1",
-    "merge_equivalent_checks": True,
-}
-response = await fga_client.batch_check(ClientBatchCheckRequest(checks=checks), options)
-```
-
-`response.checks_sent` is the number of checks the SDK actually sent to the server. Compare it with the number of checks you passed in to see how many were merged. It's `None` when the option is off.
-
-The option is off by default. For how it reads the model, when it falls back or fails, and its metrics, see [Merge equivalent checks]({{docPrefix}}docs/merge-equivalent-checks.md).
-
+{{/supportsMergeEquivalentChecks}}
 ##### Client Batch Check
 
 
