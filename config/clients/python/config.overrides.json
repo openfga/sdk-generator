@@ -25,6 +25,10 @@
     "/src/models/__init__.py.mustache": {
       "destinationFilename": "openfga_sdk/models/__init__.py",
       "templateType": "SupportingFiles"
+    },
+    "docs/merge-equivalent-checks.md.mustache": {
+      "destinationFilename": "docs/merge-equivalent-checks.md",
+      "templateType": "SupportingFiles"
     }
   }
 }
