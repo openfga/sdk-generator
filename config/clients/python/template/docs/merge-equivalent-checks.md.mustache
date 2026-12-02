@@ -5,8 +5,8 @@ Details for the `merge_equivalent_checks` option of `batch_check`. For what it d
 ## Good to know
 
 - It's off by default. Any value other than `True`, `False` or `None` fails validation.
-- To find aliases, the SDK reads the authorization model once and keeps up to 32 models in memory per client, so create the client once and reuse it.
-- Compared with leaving it off, a client makes one extra request the first time it needs a model. After that, the only difference is that fewer checks are sent.
+- To find aliases, the SDK reads the authorization model and keeps up to 32 models in memory per client, dropping the least recently used one. Create the client once and reuse it.
+- Compared with leaving it off, a client makes one extra request when it needs a model that isn't in memory. That's the first time it uses a model, or again after the model was dropped because the client uses more than 32. Otherwise, the only difference is that fewer checks are sent.
 - Calls running at the same time share one model read, sent with the headers of the call that started it. If your calls pass different credentials in `headers`, one can fail with another's 401 or 403.
 - The call fails before sending any check if the model ID is missing, the model or store doesn't exist, or your credentials can't read the model (401 or 403). If your credentials can only run checks, leave the option off.
 - If reading the model fails for another reason (429, 5xx, timeout), the SDK logs a warning and sends the checks unmerged. It doesn't retry that read, and tries again on the next call.
