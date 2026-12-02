@@ -25,6 +25,26 @@
     "/src/models/__init__.py.mustache": {
       "destinationFilename": "openfga_sdk/models/__init__.py",
       "templateType": "SupportingFiles"
+    },
+    "docs/configuration.md.mustache": {
+      "destinationFilename": "docs/configuration.md",
+      "templateType": "SupportingFiles"
+    },
+    "docs/calling-the-api.md.mustache": {
+      "destinationFilename": "docs/calling-the-api.md",
+      "templateType": "SupportingFiles"
+    },
+    "docs/calling-other-endpoints.md.mustache": {
+      "destinationFilename": "docs/calling-other-endpoints.md",
+      "templateType": "SupportingFiles"
+    },
+    "docs/retries.md.mustache": {
+      "destinationFilename": "docs/retries.md",
+      "templateType": "SupportingFiles"
+    },
+    "docs/api-reference.md.mustache": {
+      "destinationFilename": "docs/api-reference.md",
+      "templateType": "SupportingFiles"
     }
   }
 }

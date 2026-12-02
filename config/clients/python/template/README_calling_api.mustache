@@ -1,6 +1,6 @@
-#### Stores
+## Stores
 
-##### List Stores
+### List Stores
 
 Get a paginated list of stores.
 
@@ -19,7 +19,7 @@ response = await fga_client.list_stores(options)
 ```
 
 
-##### Create Store
+### Create Store
 
 Create and initialize a store.
 
@@ -39,7 +39,7 @@ response = await fga_client.create_store(body)
 ```
 
 
-##### Get Store
+### Get Store
 
 Get information about the current store.
 
@@ -58,7 +58,7 @@ response = await fga_client.get_store()
 ```
 
 
-##### Delete Store
+### Delete Store
 
 Delete a store.
 
@@ -76,9 +76,9 @@ response = await fga_client.delete_store()
 ```
 
 
-#### Authorization Models
+## Authorization Models
 
-##### Read Authorization Models
+### Read Authorization Models
 
 Read all authorization models in the store.
 
@@ -96,7 +96,7 @@ response = await fga_client.read_authorization_models(options)
 ```
 
 
-##### Write Authorization Model
+### Write Authorization Model
 
 Create a new authorization model.
 
@@ -188,7 +188,7 @@ response = await fga_client.write_authorization_model(body)
 ```
 
 
-##### Read a Single Authorization Model
+### Read a Single Authorization Model
 
 Read a particular authorization model.
 
@@ -209,7 +209,7 @@ response = await fga_client.read_authorization_model(options)
 # response.authorization_model =  AuthorizationModel(id='01GXSA8YR785C4FYS3C0RTG7B1', schema_version = '1.1', type_definitions=type_definitions[...])
 ```
 
-##### Read the Latest Authorization Model
+### Read the Latest Authorization Model
 
 Reads the latest authorization model (note: this ignores the model id in configuration).
 
@@ -233,9 +233,9 @@ response = await fga_client.read_latest_authorization_model()
 ```
 
 
-#### Relationship Tuples
+## Relationship Tuples
 
-##### Read Relationship Tuple Changes (Watch)
+### Read Relationship Tuple Changes (Watch)
 
 Reads the list of historical relationship tuple writes and deletes.
 
@@ -260,7 +260,7 @@ response = await fga_client.read_changes(body, options)
 # response.changes = [TupleChange(tuple_key=TupleKey(object="...",relation="...",user="..."),operation=TupleOperation("TUPLE_OPERATION_WRITE"),timestamp=datetime.fromisoformat("..."))]
 ```
 
-##### Read Relationship Tuples
+### Read Relationship Tuples
 
 Reads the relationship tuples stored in the database. It does not evaluate nor exclude invalid tuples according to the authorization model.
 
@@ -345,13 +345,13 @@ response = await api_instance.read(body)
 # response = ReadResponse({"tuples": [Tuple({"key": TupleKey({"user":"...","relation":"...","object":"..."}), "timestamp": datetime.fromisoformat("...") })]})
 ```
 
-##### Write (Create and Delete) Relationship Tuples
+### Write (Create and Delete) Relationship Tuples
 
 Create and/or delete relationship tuples to update the system state.
 
 [API Documentation]({{apiDocsUrl}}#/Relationship%20Tuples/Write)
 
-###### Transaction mode (default)
+#### Transaction mode (default)
 
 By default, write runs in a transaction mode where any invalid operation (deleting a non-existing tuple, creating an existing tuple, one of the tuples was invalid) or a server error will fail the entire operation.
 
@@ -400,7 +400,7 @@ response = await fga_client.write(body, options)
 
 Convenience `write_tuples` and `delete_tuples` methods are also available.
 
-###### Non-transaction mode
+#### Non-transaction mode
 
 The SDK will split the writes into separate requests and send them sequentially to avoid violating rate limits.
 
@@ -452,7 +452,7 @@ body = ClientWriteRequest(
 response = await fga_client.write(body, options)
 ```
 
-###### Conflict Options for Write Operations
+#### Conflict Options for Write Operations
 
 OpenFGA v1.10.0+ supports conflict options for write operations to handle duplicate writes and missing deletes gracefully.
 
@@ -495,9 +495,9 @@ body = ClientWriteRequest(
 response = await fga_client.write(body, options)
 ```
 
-#### Relationship Queries
+## Relationship Queries
 
-##### Check
+### Check
 
 Check if a user has a particular relation with an object.
 
@@ -528,7 +528,7 @@ response = await fga_client.check(body, options)
 ```
 
 
-##### Batch Check
+### Batch Check
 
 Similar to [check](#check), but instead of checking a single user-object relationship, accepts a list of relationships to check. Requires OpenFGA version 1.8.0 or greater.
 
@@ -638,7 +638,7 @@ response = await fga_client.batch_check(ClientBatchCheckRequest(checks=checks), 
 # ]
 ```
 
-###### Merge equivalent checks
+#### Merge equivalent checks
 
 If you set `merge_equivalent_checks` to `True` in the options, the SDK sends checks that will get the same answer only once, then copies that answer back to each of them. You still get one result for every check you passed in.
 
@@ -678,9 +678,9 @@ Compared with leaving the option off, a call:
 
 Each client reads each model once, unless it uses more than 32 models. Some services rate limit model reads much lower than checks, so if many clients start at the same time, some may get a 429. Those clients send checks unmerged and read the model again on each call until a read succeeds.
 
-If a merged check returns an error, every check it stands for gets that error. Correlation IDs must match `^[\w\d-]{1,36}$` (ASCII), and missing ones are generated. For metrics, see `fga-client.batch_check.*` and `fga-client.model_cache.lookup` in [OpenTelemetry](docs/opentelemetry.md).
+If a merged check returns an error, every check it stands for gets that error. Correlation IDs must match `^[\w\d-]{1,36}$` (ASCII), and missing ones are generated. For metrics, see `fga-client.batch_check.*` and `fga-client.model_cache.lookup` in [OpenTelemetry](opentelemetry.md).
 
-##### Client Batch Check
+### Client Batch Check
 
 
 If you are using an OpenFGA version less than 1.8.0, you can use `client_batch_check`,
@@ -780,7 +780,7 @@ response = await fga_client.client_batch_check(body, options)
 ```
 
 
-#### Expand
+### Expand
 
 Expands the relationships in userset tree format.
 
@@ -806,7 +806,7 @@ response = await fga_client.expand(body. options)
 # response = ExpandResponse({"tree": UsersetTree({"root": Node({"name": "document:0192ab2a-d83f-756d-9397-c5ed9f3cb69a#viewer", "leaf": Leaf({"users": Users({"users": ["user:81684243-9356-4421-8fbf-a4f8d36aa31b", "user:f52a4f7a-054d-47ff-bb6e-3ac81269988f"]})})})})})
 ```
 
-#### List Objects
+### List Objects
 
 List the objects of a particular type a user has access to.
 
@@ -843,7 +843,7 @@ response = await fga_client.list_objects(body)
 # response.objects = ["document:0192ab2a-d83f-756d-9397-c5ed9f3cb69a"]
 ```
 
-#### Streamed List Objects
+### Streamed List Objects
 
 List the objects of a particular type a user has access to, using the streaming API.
 
@@ -870,7 +870,7 @@ async for response in fga_client.streamed_list_objects(request):
 # results = ["document:...", ...]
 ```
 
-#### List Relations
+### List Relations
 
 List the relations a user has on an object.
 
@@ -906,7 +906,7 @@ response = await fga_client.list_relations(body, options)
 # response.relations = ["can_view", "can_edit"]
 ```
 
-#### List Users
+### List Users
 
 List the users who have a certain relation to a particular type.
 
@@ -955,9 +955,9 @@ async with OpenFgaClient(configuration) as api_client:
     # response.users = [{object: {type: "user", id: "81684243-9356-4421-8fbf-a4f8d36aa31b"}}, {userset: { type: "user" }}, ...]
 ```
 
-#### Assertions
+## Assertions
 
-##### Read Assertions
+### Read Assertions
 
 Read assertions for a particular authorization model.
 
@@ -977,7 +977,7 @@ options = {
 response = await fga_client.read_assertions(options)
 ```
 
-##### Write Assertions
+### Write Assertions
 
 Update the assertions for a particular authorization model.
 

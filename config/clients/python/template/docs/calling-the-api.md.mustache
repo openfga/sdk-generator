@@ -1,0 +1,38 @@
+# Calling the API
+
+These examples use an `{{appShortName}}Client` created as shown in [Initializing the API Client](../README.md#initializing-the-api-client). Every call except `create_store` and `list_stores` needs a [store ID](../README.md#get-your-store-id).
+
+## Table of Contents
+
+- [Stores](#stores)
+  - [List Stores](#list-stores)
+  - [Create Store](#create-store)
+  - [Get Store](#get-store)
+  - [Delete Store](#delete-store)
+- [Authorization Models](#authorization-models)
+  - [Read Authorization Models](#read-authorization-models)
+  - [Write Authorization Model](#write-authorization-model)
+  - [Read a Single Authorization Model](#read-a-single-authorization-model)
+  - [Read the Latest Authorization Model](#read-the-latest-authorization-model)
+- [Relationship Tuples](#relationship-tuples)
+  - [Read Relationship Tuple Changes (Watch)](#read-relationship-tuple-changes-watch)
+  - [Read Relationship Tuples](#read-relationship-tuples)
+  - [Write (Create and Delete) Relationship Tuples](#write-create-and-delete-relationship-tuples)
+    - [Transaction mode (default)](#transaction-mode-default)
+    - [Non-transaction mode](#non-transaction-mode)
+    - [Conflict Options for Write Operations](#conflict-options-for-write-operations)
+- [Relationship Queries](#relationship-queries)
+  - [Check](#check)
+  - [Batch Check](#batch-check)
+    - [Merge equivalent checks](#merge-equivalent-checks)
+  - [Client Batch Check](#client-batch-check)
+  - [Expand](#expand)
+  - [List Objects](#list-objects)
+  - [Streamed List Objects](#streamed-list-objects)
+  - [List Relations](#list-relations)
+  - [List Users](#list-users)
+- [Assertions](#assertions)
+  - [Read Assertions](#read-assertions)
+  - [Write Assertions](#write-assertions)
+
+{{>README_calling_api}}

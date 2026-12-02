@@ -7,7 +7,7 @@ This is useful when:
 - You are using an earlier version of the SDK that doesn't yet support a particular endpoint
 - You have a custom endpoint deployed that extends the OpenFGA API
 
-#### Example: Calling a Custom Endpoint with POST
+## Example: Calling a Custom Endpoint with POST
 
 ```python
 # Call a custom endpoint using path parameters
@@ -32,7 +32,7 @@ if response.status == 200:
     print(f"Response: {result}")
 ```
 
-#### Example: Calling an existing endpoint with GET
+## Example: Calling an existing endpoint with GET
 
 ```python
 # Get a list of stores with query parameters
@@ -50,7 +50,7 @@ stores = stores_response.json()
 print("Stores:", stores)
 ```
 
-#### Example: Calling a Streaming Endpoint
+## Example: Calling a Streaming Endpoint
 
 ```python
 # Stream objects visible to a user
@@ -71,7 +71,7 @@ async for chunk in fga_client.execute_streamed_api_request(
         print(chunk["result"]["object"])  # e.g. "document:roadmap"
 ```
 
-#### Example: Using Path Parameters
+## Example: Using Path Parameters
 
 Path parameters are specified in the path using `{param_name}` syntax and must all be provided explicitly via `path_params` (URL-encoded automatically):
 

@@ -1,0 +1,186 @@
+# Configuring the Client
+
+The [README](../README.md#initializing-the-api-client) shows how to create a client without credentials. This guide covers authentication, custom headers and the synchronous client.
+
+## Table of Contents
+
+- [Authentication](#authentication)
+  - [API Token](#api-token)
+  - [Client Credentials](#client-credentials)
+  - [OAuth2 Client Credentials (Standard OAuth2)](#oauth2-client-credentials-standard-oauth2)
+- [Custom Headers](#custom-headers)
+  - [Default Headers](#default-headers)
+  - [Per-Request Headers](#per-request-headers)
+- [Synchronous Client](#synchronous-client)
+
+## Authentication
+
+If your server is configured with [authentication enabled]({{docsUrl}}/getting-started/setup-openfga#configuring-authentication), pass your credentials in the `ClientConfiguration`.
+
+### API Token
+
+```python
+from {{packageName}} import ClientConfiguration, OpenFgaClient
+from {{packageName}}.credentials import CredentialConfiguration, Credentials
+
+
+async def main():
+    configuration = ClientConfiguration(
+        api_url=FGA_API_URL,  # required
+        store_id=FGA_STORE_ID,  # optional, not needed when calling `CreateStore` or `ListStores`
+        authorization_model_id=FGA_MODEL_ID,  # Optional, can be overridden per request
+        credentials=Credentials(
+            method='api_token',
+            configuration=CredentialConfiguration(
+                api_token=FGA_API_TOKEN,
+            )
+        )
+    )
+    # Enter a context with an instance of the OpenFgaClient
+    async with OpenFgaClient(configuration) as fga_client:
+        api_response = await fga_client.read_authorization_models()
+        return api_response
+```
+
+### Client Credentials
+
+```python
+from {{packageName}} import ClientConfiguration, OpenFgaClient
+from {{packageName}}.credentials import Credentials, CredentialConfiguration
+
+
+async def main():
+    configuration = ClientConfiguration(
+        api_url=FGA_API_URL,  # required
+        store_id=FGA_STORE_ID,  # optional, not needed when calling `CreateStore` or `ListStores`
+        authorization_model_id=FGA_MODEL_ID,  # Optional, can be overridden per request
+        credentials=Credentials(
+            method='client_credentials',
+            configuration=CredentialConfiguration(
+                api_issuer=FGA_API_TOKEN_ISSUER,
+                api_audience=FGA_API_AUDIENCE,  # optional, required for Auth0; omit for standard OAuth2
+                client_id=FGA_CLIENT_ID,
+                client_secret=FGA_CLIENT_SECRET,
+                # scopes="read write",  # optional, space-separated OAuth2 scopes
+            )
+        )
+    )
+    # Enter a context with an instance of the OpenFgaClient
+    async with OpenFgaClient(configuration) as fga_client:
+        api_response = await fga_client.read_authorization_models()
+        return api_response
+```
+
+> **Note:** `api_issuer` accepts either a hostname (e.g., `issuer.fga.example`, which defaults to `https://<hostname>/oauth/token`) or a full token endpoint URL (e.g., `https://oauth.fga.example/token`). Use the full URL when your OAuth2 provider uses a non-standard token endpoint path.
+
+### OAuth2 Client Credentials (Standard OAuth2)
+
+For OAuth2 providers that use `scope` instead of `audience`:
+
+```python
+from {{packageName}} import ClientConfiguration, OpenFgaClient
+from {{packageName}}.credentials import Credentials, CredentialConfiguration
+
+
+async def main():
+    configuration = ClientConfiguration(
+        api_url=FGA_API_URL,  # required
+        store_id=FGA_STORE_ID,  # optional
+        authorization_model_id=FGA_MODEL_ID,  # optional
+        credentials=Credentials(
+            method='client_credentials',
+            configuration=CredentialConfiguration(
+                api_issuer="https://oauth.fga.example/token",  # full token endpoint URL
+                client_id=FGA_CLIENT_ID,
+                client_secret=FGA_CLIENT_SECRET,
+                scopes="email profile",  # space-separated OAuth2 scopes
+            )
+        )
+    )
+    async with OpenFgaClient(configuration) as fga_client:
+        api_response = await fga_client.read_authorization_models()
+        return api_response
+```
+
+## Custom Headers
+
+### Default Headers
+
+You can configure default headers that will be sent with every request by passing them to the `ClientConfiguration`:
+
+```python
+from {{packageName}} import ClientConfiguration, OpenFgaClient
+
+
+async def main():
+    configuration = ClientConfiguration(
+        api_url=FGA_API_URL,
+        store_id=FGA_STORE_ID,
+        authorization_model_id=FGA_MODEL_ID,
+        headers={
+            "X-Custom-Header": "default-value",
+            "X-Request-Source": "my-app",
+        },
+    )
+
+    async with OpenFgaClient(configuration) as fga_client:
+        api_response = await fga_client.read_authorization_models()
+        return api_response
+```
+
+### Per-Request Headers
+
+You can also send custom headers on a per-request basis by using the `options` parameter. Per-request headers will override any default headers with the same name.
+
+```python
+from {{packageName}} import ClientConfiguration, OpenFgaClient
+from {{packageName}}.client.models import ClientCheckRequest
+
+
+async def main():
+    configuration = ClientConfiguration(
+        api_url=FGA_API_URL,
+        store_id=FGA_STORE_ID,
+        authorization_model_id=FGA_MODEL_ID,
+    )
+
+    async with OpenFgaClient(configuration) as fga_client:
+        # Add custom headers to a specific request
+        result = await fga_client.check(
+            body=ClientCheckRequest(
+                user="user:anne",
+                relation="viewer",
+                object="document:roadmap",
+            ),
+            options={
+                "headers": {
+                    "X-Request-ID": "123e4567-e89b-12d3-a456-426614174000",
+                    "X-Custom-Header": "custom-value",  # Overrides default header value
+                }
+            }
+        )
+        return result
+```
+
+## Synchronous Client
+
+To run outside of an async context, the project exports a synchronous client
+from `openfga_sdk.sync` that supports all the credential types and calls,
+without requiring async/await.
+
+```python
+from {{packageName}}.client import ClientConfiguration
+from {{packageName}}.sync import OpenFgaClient
+
+
+def main():
+    configuration = ClientConfiguration(
+        api_url=FGA_API_URL,  # required
+        store_id=FGA_STORE_ID,  # optional, not needed when calling `CreateStore` or `ListStores`
+        authorization_model_id=FGA_MODEL_ID,  # optional, can be overridden per request
+    )
+    # Enter a context with an instance of the OpenFgaClient
+    with OpenFgaClient(configuration) as fga_client:
+        api_response = fga_client.read_authorization_models()
+        return api_response
+```
