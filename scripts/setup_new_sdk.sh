@@ -144,7 +144,7 @@ git fetch --depth 1 origin "$TEMPLATE_SOURCE_BRANCH" > /dev/null && echo " - Don
 
 # Verify the path exists in the fetched branch
 printf "Task 2.4: Verify template path exists in branch\n"
-if ! git ls-tree "origin/$TEMPLATE_SOURCE_BRANCH" "$TEMPLATE_SOURCE_PATH" 2>/dev/null | grep -q .; then
+if [ -z "$(git ls-tree "origin/$TEMPLATE_SOURCE_BRANCH" "$TEMPLATE_SOURCE_PATH" 2>/dev/null)" ]; then
     echo "Error: Template path '$TEMPLATE_SOURCE_PATH' does not exist in branch 'origin/$TEMPLATE_SOURCE_BRANCH'"
     echo "Please verify that the template path is correct."
     echo "Hint: Check https://github.com/OpenAPITools/openapi-generator/tree/$TEMPLATE_SOURCE_BRANCH/modules/openapi-generator/src/main/resources"
