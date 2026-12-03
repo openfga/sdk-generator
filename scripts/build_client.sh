@@ -20,10 +20,10 @@ mkdir -p "${CLIENTS_OUTPUT_DIR}/fga-${SDK_LANGUAGE}-sdk"
 mkdir "${TMP_DIR}/template"
 
 # Copy the shared files into temp template
-cp -r "${CONFIG_DIR}/common/files/." "${TMP_DIR}/template/"
+cp -R "${CONFIG_DIR}/common/files/." "${TMP_DIR}/template/"
 
 # Copy the template files into temp template
-cp -r "${CONFIG_DIR}/clients/${SDK_LANGUAGE}/template/." "${TMP_DIR}/template/"
+cp -R "${CONFIG_DIR}/clients/${SDK_LANGUAGE}/template/." "${TMP_DIR}/template/"
 
 # Copy the generator ignore file into target directory (we need to do this before build otherwise openapi-generator ignores it)
 cp "${CONFIG_DIR}/clients/${SDK_LANGUAGE}/.openapi-generator-ignore" "${CLIENTS_OUTPUT_DIR}/fga-${SDK_LANGUAGE}-sdk/"
