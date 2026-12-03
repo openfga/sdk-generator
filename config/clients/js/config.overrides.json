@@ -13,6 +13,11 @@
   "openTelemetryDocumentation": "docs/opentelemetry.md",
   "enumNameSuffix": "",
   "supportsStreamedListObjects": true,
+  "supportsMergeEquivalentChecks": true,
+  "mergeEquivalentChecksOptionName": "mergeEquivalentChecks",
+  "mergeEquivalentChecksResponseField": "checksSent",
+  "trueLiteral": "true",
+  "nullLiteral": "undefined",
   "files": {
     "constants.mustache": {
       "destinationFilename": "constants/index.ts",
