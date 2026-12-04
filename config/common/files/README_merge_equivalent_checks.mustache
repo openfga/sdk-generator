@@ -9,6 +9,8 @@ The SDK can merge checks with the same user, object, context, and contextual tup
 
 {{>README_merge_equivalent_checks_example}}
 
+{{#mergeEquivalentChecksResponseField}}
 `response.{{mergeEquivalentChecksResponseField}}` is the number of checks the SDK actually sent to the server. Compare it with the number of checks you passed in to see how many were merged. It's `{{nullLiteral}}` when the option is off.
 
-The option is off by default.{{#mergeEquivalentChecksDocumentation}} For how it reads the model, when it falls back or fails, and its metrics, see [Merge equivalent checks](https://{{gitHost}}/{{gitUserId}}/{{gitRepoId}}/blob/main/{{mergeEquivalentChecksDocumentation}}).{{/mergeEquivalentChecksDocumentation}}
+{{/mergeEquivalentChecksResponseField}}
+The option is off by default.

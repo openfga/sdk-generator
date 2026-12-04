@@ -1,0 +1,9 @@
+```golang
+options := BatchCheckOptions{
+    // Required, either here or in the configuration
+    AuthorizationModelId:  {{packageName}}.ToPtr("01GAHCE4YVKPQEKZQHT2R89MQV"),
+    MergeEquivalentChecks: {{packageName}}.ToPtr(true),
+}
+
+data, err := fgaClient.BatchCheck(context.Background()).Body(body).Options(options).Execute()
+```

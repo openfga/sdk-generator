@@ -1,0 +1,12 @@
+```javascript
+const checks = [
+  { user: "user:anne", relation: "can_view", object: "document:roadmap", correlationId: "view" },
+  { user: "user:anne", relation: "can_share", object: "document:roadmap", correlationId: "share" },
+];
+const options = {
+  // Required, either here or in the client configuration
+  authorizationModelId: "01GXSA8YR785C4FYS3C0RTG7B1",
+  mergeEquivalentChecks: true,
+};
+const response = await fgaClient.batchCheck({ checks }, options);
+```
