@@ -87,5 +87,6 @@
   "rateLimitResetHeaderName": "X-RateLimit-Reset",
   "rateLimitResetAltHeaderName": "X-Rate-Limit-Reset",
   "queryDurationHeaderName": "fga-query-duration-ms",
+  "supportsMergeEquivalentChecks": false,
   "openFGADockerTag": "v1.10.3"
 }
