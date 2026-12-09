@@ -1,0 +1,8 @@
+```python
+options = {
+    # Required, either here or in the configuration
+    "authorization_model_id": "01GXSA8YR785C4FYS3C0RTG7B1",
+    "merge_equivalent_checks": True,
+}
+response = await fga_client.batch_check(ClientBatchCheckRequest(checks=checks), options)
+```
