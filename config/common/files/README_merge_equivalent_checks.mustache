@@ -1,0 +1,14 @@
+###### Merge equivalent checks
+
+Set `{{mergeEquivalentChecksOptionName}}` to `{{trueLiteral}}` to send equivalent checks only once. The SDK copies the result, including any error, back to every check in the group.
+
+The SDK can merge checks with the same user, object, context, and contextual tuples in two cases.
+
+- The checks use the same relation.
+- One relation is an alias of the other, such as `define can_view: viewer`, or the relations resolve to the same relation through aliases.
+
+{{>README_merge_equivalent_checks_example}}
+
+`response.{{mergeEquivalentChecksResponseField}}` is the number of checks the SDK actually sent to the server. Compare it with the number of checks you passed in to see how many were merged. It's `{{nullLiteral}}` when the option is off.
+
+The option is off by default.{{#mergeEquivalentChecksDocumentation}} For how it reads the model, when it falls back or fails, and its metrics, see [Merge equivalent checks](https://{{gitHost}}/{{gitUserId}}/{{gitRepoId}}/blob/main/{{mergeEquivalentChecksDocumentation}}).{{/mergeEquivalentChecksDocumentation}}
