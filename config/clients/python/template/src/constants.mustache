@@ -65,11 +65,35 @@ DEFAULT_CONNECTION_TIMEOUT_IN_MS: Final[int] = {{defaultConnectionTimeoutInMs}}
 
 # Token management
 
-# Buffer time in seconds before token expiry to consider it expired.
-TOKEN_EXPIRY_THRESHOLD_BUFFER_IN_SEC: Final[int] = {{tokenExpiryThresholdBufferInSec}}
+# Default fraction of a token's usable lifetime after which a background refresh starts.
+TOKEN_REFRESH_DEFAULT_RATIO: Final[float] = {{tokenRefresh.defaultRatio}}
 
-# Jitter time in seconds to add randomness to token expiry checks.
-TOKEN_EXPIRY_JITTER_IN_SEC: Final[int] = {{tokenExpiryJitterInSec}}
+# Default upper bound of the random fraction added to the refresh ratio.
+TOKEN_REFRESH_DEFAULT_JITTER_RATIO: Final[float] = {{tokenRefresh.defaultJitterRatio}}
+
+# Default number of seconds before expiry in which a failed refresh is not retried.
+TOKEN_REFRESH_DEFAULT_CUTOFF_IN_SEC: Final[int] = {{tokenRefresh.defaultCutoffInSec}}
+
+# Lowest accepted refresh ratio.
+TOKEN_REFRESH_MIN_RATIO: Final[float] = {{tokenRefresh.minRatio}}
+
+# Highest accepted refresh ratio, and ratio plus jitter never passes it.
+TOKEN_REFRESH_MAX_RATIO: Final[float] = {{tokenRefresh.maxRatio}}
+
+# Highest accepted jitter ratio.
+TOKEN_REFRESH_MAX_JITTER_RATIO: Final[float] = {{tokenRefresh.maxJitterRatio}}
+
+# Lowest accepted jitter ratio.
+TOKEN_REFRESH_MIN_JITTER_RATIO: Final[float] = {{tokenRefresh.minJitterRatio}}
+
+# Lowest accepted retry cutoff in seconds.
+TOKEN_REFRESH_MIN_CUTOFF_IN_SEC: Final[int] = {{tokenRefresh.minCutoffInSec}}
+
+# Maximum buffer in seconds taken off a token's lifetime to treat it as expired early.
+TOKEN_EXPIRY_BUFFER_MAX_IN_SEC: Final[int] = {{tokenRefresh.expiryBufferMaxInSec}}
+
+# Maximum age in seconds of a token after which a rejected request may refresh it.
+TOKEN_AGE_GUARD_MAX_IN_SEC: Final[int] = {{tokenRefresh.ageGuardMaxInSec}}
 
 # FGA Response Headers
 

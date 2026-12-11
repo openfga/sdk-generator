@@ -81,6 +81,18 @@
   "defaultConnectionTimeoutInMs": 10000,
   "tokenExpiryThresholdBufferInSec": 300,
   "tokenExpiryJitterInSec": 300,
+  "tokenRefresh": {
+    "defaultRatio": 0.8,
+    "defaultJitterRatio": 0.1,
+    "defaultCutoffInSec": 60,
+    "minRatio": 0.5,
+    "maxRatio": 0.9,
+    "minJitterRatio": 0.0,
+    "maxJitterRatio": 0.4,
+    "minCutoffInSec": 0,
+    "expiryBufferMaxInSec": 30,
+    "ageGuardMaxInSec": 30
+  },
   "clientMethodHeader": "X-OpenFGA-Client-Method",
   "clientBulkRequestIdHeader": "X-OpenFGA-Client-Bulk-Request-Id",
   "retryAfterHeaderName": "Retry-After",
