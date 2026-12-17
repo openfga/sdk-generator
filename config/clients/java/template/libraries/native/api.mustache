@@ -306,7 +306,7 @@ public class OpenFgaApi {
         httpRequest.header("Content-Type", "application/json");
         httpRequest.header("Accept", "application/json");
 
-        if (!ApiClient.hasHeader(configuration.getDefaultHeaders(), "Authorization")) {
+        if (!hasAuthorizationHeader(configuration.getDefaultHeaders())) {
             apiClient.applyAuthHeader(httpRequest, configuration);
         }
 
@@ -351,4 +351,9 @@ public class OpenFgaApi {
         return path.toString();
     }
 
+    // Whether the per-call headers already carry an Authorization header (any case), in which case
+    // the SDK skips fetching a credentials token it would throw away.
+    private static boolean hasAuthorizationHeader(Map<String, String> headers) {
+        return headers != null && headers.keySet().stream().anyMatch("Authorization"::equalsIgnoreCase);
+    }
 }
